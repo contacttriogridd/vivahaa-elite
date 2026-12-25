@@ -1,39 +1,26 @@
-# Dependencies
 node_modules/
-
-# Build output
 dist/
-dist-ssr/
-*.local
-
-# Environment
+.next/
+out/
+coverage/
+*.tsbuildinfo
 .env
 .env.*
 !.env.example
-
-# Prisma
-prisma/*.db
-
-# Logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Editor
-.vscode/*
-!.vscode/extensions.json
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# OS
+apps/api/storage/
+apps/api/dev-mail/
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
 .DS_Store
-Thumbs.db
+*.log
 
-# Vercel
-.vercel
+# browser test artefacts
+apps/web/.next-e2e/
+apps/web/playwright-report/
+apps/web/test-results/
+apps/api/.e2e-mail/
+apps/api/.e2e-storage/
+
+# integration-test uploads
+apps/api/.test-storage/

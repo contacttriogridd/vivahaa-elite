@@ -1,0 +1,882 @@
+{
+  "religions": [
+    {
+      "id": "hindu",
+      "label": "Hindu",
+      "castes": [
+        {
+          "id": "agamudayar",
+          "label": "Agamudayar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "arayar",
+          "label": "Arayar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "ayira-vaisyar",
+          "label": "Ayira Vaisyar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "badagar",
+          "label": "Badagar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "billava",
+          "label": "Billava",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "boyas",
+          "label": "Boyas",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "chakkala",
+          "label": "Chakkala",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "chettiar",
+          "label": "Chettiar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "devangar",
+          "label": "Devangar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "gounder",
+          "label": "Gounder",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "hegde",
+          "label": "Hegde",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "illathu-pillaimar",
+          "label": "Illathu Pillaimar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "jogis",
+          "label": "Jogis",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "kallar",
+          "label": "Kallar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "kongu-vellalar-gounder",
+          "label": "Kongu Vellalar Gounder",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": [],
+          "kulamModule": "kongu"
+        },
+        {
+          "id": "lingayat",
+          "label": "Lingayat",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "malayar",
+          "label": "Malayar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "maravar",
+          "label": "Maravar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "muthuraja",
+          "label": "Muthuraja",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "nadar",
+          "label": "Nadar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "naikkar",
+          "label": "Naikkar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        }
+      ]
+    },
+    {
+      "id": "christian",
+      "label": "Christian",
+      "castes": []
+    },
+    {
+      "id": "muslim",
+      "label": "Muslim",
+      "castes": [
+        {
+          "id": "ansar",
+          "label": "Ansar",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "dudekula",
+          "label": "Dudekula",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        },
+        {
+          "id": "labbai",
+          "label": "Labbai",
+          "attestedBy": [
+            "tn-bc-mbc-list"
+          ],
+          "subcastes": []
+        }
+      ]
+    },
+    {
+      "id": "sikh",
+      "label": "Sikh",
+      "castes": []
+    },
+    {
+      "id": "jain",
+      "label": "Jain",
+      "castes": []
+    },
+    {
+      "id": "buddhist",
+      "label": "Buddhist",
+      "castes": []
+    },
+    {
+      "id": "parsi",
+      "label": "Parsi",
+      "castes": []
+    },
+    {
+      "id": "inter-religion",
+      "label": "Inter-religion / No preference",
+      "castes": [],
+      "skipsCaste": true
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "castes": []
+    }
+  ],
+  "kongu_kulams": [
+    {
+      "id": "aadai",
+      "name": "Aadai"
+    },
+    {
+      "id": "aadhi",
+      "name": "Aadhi"
+    },
+    {
+      "id": "aavan",
+      "name": "Aavan"
+    },
+    {
+      "id": "adhirai",
+      "name": "Adhirai"
+    },
+    {
+      "id": "adhitreya-kumban",
+      "name": "Adhitreya Kumban"
+    },
+    {
+      "id": "akini",
+      "name": "Akini"
+    },
+    {
+      "id": "alagan",
+      "name": "Alagan"
+    },
+    {
+      "id": "anangan",
+      "name": "Anangan"
+    },
+    {
+      "id": "andai",
+      "name": "Andai",
+      "tamil": "ஆந்தை",
+      "aliases": [
+        "Aandai"
+      ]
+    },
+    {
+      "id": "andhuvan",
+      "name": "Andhuvan"
+    },
+    {
+      "id": "ariyan",
+      "name": "Ariyan"
+    },
+    {
+      "id": "bharatan",
+      "name": "Bharatan"
+    },
+    {
+      "id": "bramman",
+      "name": "Bramman"
+    },
+    {
+      "id": "chellam",
+      "name": "Chellam"
+    },
+    {
+      "id": "cheran",
+      "name": "Cheran"
+    },
+    {
+      "id": "dananjayan",
+      "name": "Dananjayan"
+    },
+    {
+      "id": "danavantan",
+      "name": "Danavantan"
+    },
+    {
+      "id": "devendran",
+      "name": "Devendran"
+    },
+    {
+      "id": "dhanancheyan-ilupaikinaru",
+      "name": "Dhanancheyan (Ilupaikinaru)"
+    },
+    {
+      "id": "dhanancheyan-kurukathi",
+      "name": "Dhanancheyan (Kurukathi)"
+    },
+    {
+      "id": "eenjan",
+      "name": "Eenjan"
+    },
+    {
+      "id": "elumathur-kadais",
+      "name": "Elumathur Kadais"
+    },
+    {
+      "id": "ennai",
+      "name": "Ennai"
+    },
+    {
+      "id": "indran",
+      "name": "Indran"
+    },
+    {
+      "id": "kaadan",
+      "name": "Kaadan"
+    },
+    {
+      "id": "kaari",
+      "name": "Kaari"
+    },
+    {
+      "id": "kaavalar",
+      "name": "Kaavalar"
+    },
+    {
+      "id": "kadai",
+      "name": "Kadai"
+    },
+    {
+      "id": "kadunthuvi",
+      "name": "Kadunthuvi"
+    },
+    {
+      "id": "kalinji",
+      "name": "Kalinji"
+    },
+    {
+      "id": "kambakulathaan",
+      "name": "Kambakulathaan"
+    },
+    {
+      "id": "kanakkan",
+      "name": "Kanakkan"
+    },
+    {
+      "id": "kanavaalan",
+      "name": "Kanavaalan"
+    },
+    {
+      "id": "kannan",
+      "name": "Kannan",
+      "tamil": "கன்னங்குலம்"
+    },
+    {
+      "id": "kannandhai",
+      "name": "Kannandhai"
+    },
+    {
+      "id": "karunkannan",
+      "name": "Karunkannan"
+    },
+    {
+      "id": "kauri",
+      "name": "Kauri"
+    },
+    {
+      "id": "kavalan",
+      "name": "Kavalan"
+    },
+    {
+      "id": "keeran",
+      "name": "Keeran"
+    },
+    {
+      "id": "kiliyan",
+      "name": "Kiliyan"
+    },
+    {
+      "id": "kodarangi",
+      "name": "Kodarangi"
+    },
+    {
+      "id": "koorai",
+      "name": "Koorai"
+    },
+    {
+      "id": "kotrandhai",
+      "name": "Kotrandhai"
+    },
+    {
+      "id": "kottaarar",
+      "name": "Kottaarar"
+    },
+    {
+      "id": "kovar",
+      "name": "Kovar"
+    },
+    {
+      "id": "koventhar",
+      "name": "Koventhar"
+    },
+    {
+      "id": "kumarandhai",
+      "name": "Kumarandhai"
+    },
+    {
+      "id": "kundali",
+      "name": "Kundali"
+    },
+    {
+      "id": "kungili",
+      "name": "Kungili"
+    },
+    {
+      "id": "kuniyan",
+      "name": "Kuniyan"
+    },
+    {
+      "id": "kunnukkan",
+      "name": "Kunnukkan"
+    },
+    {
+      "id": "kuruppan",
+      "name": "Kuruppan"
+    },
+    {
+      "id": "kuyilan",
+      "name": "Kuyilan"
+    },
+    {
+      "id": "kuzhlaayan",
+      "name": "Kuzhlaayan"
+    },
+    {
+      "id": "maadai",
+      "name": "Maadai"
+    },
+    {
+      "id": "maadhaman",
+      "name": "Maadhaman"
+    },
+    {
+      "id": "maathuli",
+      "name": "Maathuli"
+    },
+    {
+      "id": "maavalar",
+      "name": "Maavalar"
+    },
+    {
+      "id": "maniyan",
+      "name": "Maniyan",
+      "tamil": "மணியங்குலம்"
+    },
+    {
+      "id": "maruthurai-kadais",
+      "name": "Maruthurai Kadais"
+    },
+    {
+      "id": "mayilan",
+      "name": "Mayilan"
+    },
+    {
+      "id": "mazhluazhlagar",
+      "name": "Mazhluazhlagar"
+    },
+    {
+      "id": "medhi",
+      "name": "Medhi"
+    },
+    {
+      "id": "meenavan",
+      "name": "Meenavan"
+    },
+    {
+      "id": "moimban",
+      "name": "Moimban"
+    },
+    {
+      "id": "moolan",
+      "name": "Moolan"
+    },
+    {
+      "id": "mooriyan",
+      "name": "Mooriyan"
+    },
+    {
+      "id": "mukkannan",
+      "name": "Mukkannan"
+    },
+    {
+      "id": "munaiveeran",
+      "name": "Munaiveeran"
+    },
+    {
+      "id": "muthan",
+      "name": "Muthan"
+    },
+    {
+      "id": "muzhlukkadhan",
+      "name": "Muzhlukkadhan"
+    },
+    {
+      "id": "naarai",
+      "name": "Naarai"
+    },
+    {
+      "id": "nandhan",
+      "name": "Nandhan"
+    },
+    {
+      "id": "neelan",
+      "name": "Neelan"
+    },
+    {
+      "id": "neerunni",
+      "name": "Neerunni"
+    },
+    {
+      "id": "neidhali",
+      "name": "Neidhali"
+    },
+    {
+      "id": "neriyan",
+      "name": "Neriyan"
+    },
+    {
+      "id": "nettai-maniyan",
+      "name": "Nettai Maniyan"
+    },
+    {
+      "id": "odhaalar",
+      "name": "Odhaalar"
+    },
+    {
+      "id": "ozhukkar",
+      "name": "Ozhukkar"
+    },
+    {
+      "id": "paadhari",
+      "name": "Paadhari"
+    },
+    {
+      "id": "paaliyan",
+      "name": "Paaliyan"
+    },
+    {
+      "id": "paamaran",
+      "name": "Paamaran"
+    },
+    {
+      "id": "paamban",
+      "name": "Paamban"
+    },
+    {
+      "id": "paanan",
+      "name": "Paanan"
+    },
+    {
+      "id": "paandian",
+      "name": "Paandian",
+      "aliases": [
+        "Pandian"
+      ]
+    },
+    {
+      "id": "padhuman",
+      "name": "Padhuman"
+    },
+    {
+      "id": "padukkunni",
+      "name": "Padukkunni"
+    },
+    {
+      "id": "paidhali",
+      "name": "Paidhali"
+    },
+    {
+      "id": "panaiyan",
+      "name": "Panaiyan"
+    },
+    {
+      "id": "panangadan",
+      "name": "Panangadan"
+    },
+    {
+      "id": "panjaman",
+      "name": "Panjaman"
+    },
+    {
+      "id": "pannai",
+      "name": "Pannai"
+    },
+    {
+      "id": "pannan",
+      "name": "Pannan"
+    },
+    {
+      "id": "pavalan",
+      "name": "Pavalan"
+    },
+    {
+      "id": "payiran",
+      "name": "Payiran"
+    },
+    {
+      "id": "periyan",
+      "name": "Periyan"
+    },
+    {
+      "id": "perunkudi",
+      "name": "Perunkudi"
+    },
+    {
+      "id": "pillan",
+      "name": "Pillan"
+    },
+    {
+      "id": "podiyan",
+      "name": "Podiyan"
+    },
+    {
+      "id": "ponnan",
+      "name": "Ponnan"
+    },
+    {
+      "id": "poochadhai",
+      "name": "Poochadhai"
+    },
+    {
+      "id": "poodhiyan",
+      "name": "Poodhiyan"
+    },
+    {
+      "id": "poosan",
+      "name": "Poosan"
+    },
+    {
+      "id": "porulthantha",
+      "name": "Porulthantha",
+      "aliases": [
+        "Mulukadhan",
+        "Muzhlukkadhan"
+      ]
+    },
+    {
+      "id": "pulathini",
+      "name": "Pulathini"
+    },
+    {
+      "id": "punnai",
+      "name": "Punnai"
+    },
+    {
+      "id": "puthan",
+      "name": "Puthan"
+    },
+    {
+      "id": "saakadai",
+      "name": "Saakadai",
+      "aliases": [
+        "Kaadai"
+      ]
+    },
+    {
+      "id": "sanagan",
+      "name": "Sanagan"
+    },
+    {
+      "id": "sathandhai",
+      "name": "Sathandhai"
+    },
+    {
+      "id": "sathuvaraayan",
+      "name": "Sathuvaraayan"
+    },
+    {
+      "id": "sedan",
+      "name": "Sedan"
+    },
+    {
+      "id": "sellan",
+      "name": "Sellan",
+      "tamil": "செல்லங்குலம்"
+    },
+    {
+      "id": "semponn",
+      "name": "Semponn"
+    },
+    {
+      "id": "sempoothan",
+      "name": "Sempoothan"
+    },
+    {
+      "id": "semvan",
+      "name": "Semvan",
+      "aliases": [
+        "Semban"
+      ]
+    },
+    {
+      "id": "sengannan",
+      "name": "Sengannan"
+    },
+    {
+      "id": "sengunni",
+      "name": "Sengunni"
+    },
+    {
+      "id": "seralan",
+      "name": "Seralan"
+    },
+    {
+      "id": "seran",
+      "name": "Seran"
+    },
+    {
+      "id": "sevadi",
+      "name": "Sevadi"
+    },
+    {
+      "id": "sevanthi",
+      "name": "Sevanthi"
+    },
+    {
+      "id": "sevvayan",
+      "name": "Sevvayan"
+    },
+    {
+      "id": "silamban",
+      "name": "Silamban"
+    },
+    {
+      "id": "soman",
+      "name": "Soman"
+    },
+    {
+      "id": "soolan",
+      "name": "Soolan"
+    },
+    {
+      "id": "sooriyan",
+      "name": "Sooriyan"
+    },
+    {
+      "id": "sothi",
+      "name": "Sothi"
+    },
+    {
+      "id": "sowriyan",
+      "name": "Sowriyan"
+    },
+    {
+      "id": "surapi",
+      "name": "Surapi"
+    },
+    {
+      "id": "thanakkavan",
+      "name": "Thanakkavan"
+    },
+    {
+      "id": "thavalayan",
+      "name": "Thavalayan"
+    },
+    {
+      "id": "thazhinji",
+      "name": "Thazhinji"
+    },
+    {
+      "id": "themaan",
+      "name": "Themaan"
+    },
+    {
+      "id": "thodai",
+      "name": "Thodai",
+      "aliases": [
+        "Thodain"
+      ]
+    },
+    {
+      "id": "thooran",
+      "name": "Thooran"
+    },
+    {
+      "id": "thorakkan",
+      "name": "Thorakkan"
+    },
+    {
+      "id": "thunduman",
+      "name": "Thunduman"
+    },
+    {
+      "id": "uvanan",
+      "name": "Uvanan"
+    },
+    {
+      "id": "uzhavan",
+      "name": "Uzhavan"
+    },
+    {
+      "id": "vaanan",
+      "name": "Vaanan",
+      "aliases": [
+        "Vaani"
+      ]
+    },
+    {
+      "id": "vannakkan",
+      "name": "Vannakkan"
+    },
+    {
+      "id": "veliyan",
+      "name": "Veliyan"
+    },
+    {
+      "id": "vellamban",
+      "name": "Vellamban"
+    },
+    {
+      "id": "vendhai",
+      "name": "Vendhai"
+    },
+    {
+      "id": "vendoven",
+      "name": "Vendoven",
+      "tamil": "வெண்டுவங்குலம்"
+    },
+    {
+      "id": "viliyan",
+      "name": "Viliyan"
+    },
+    {
+      "id": "villi",
+      "name": "Villi"
+    },
+    {
+      "id": "vilosanan",
+      "name": "Vilosanan"
+    },
+    {
+      "id": "viradhan",
+      "name": "Viradhan"
+    },
+    {
+      "id": "viraivulan",
+      "name": "Viraivulan"
+    }
+  ]
+}

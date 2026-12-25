@@ -1,0 +1,39 @@
+name: vivahaa-elite
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vivahaa
+      POSTGRES_PASSWORD: vivahaa_dev_password
+      POSTGRES_DB: vivahaa
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/db-init.sql:/docker-entrypoint-initdb.d/db-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vivahaa -d vivahaa"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Development mail catcher: real SMTP delivery you can inspect at http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  # Optional antivirus scanner for uploaded documents. Start with: docker compose --profile scan up -d
+  clamav:
+    image: clamav/clamav:stable
+    profiles: ["scan"]
+    restart: unless-stopped
+    ports:
+      - "3310:3310"
+
+volumes:
+  pgdata:
