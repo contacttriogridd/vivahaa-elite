@@ -67,9 +67,22 @@ class Client {
     return { status: res.status, body: json };
   }
   async must(method, p, body) {
-    const r = await this.req(method, p, body);
+    let r = await this.req(method, p, body);
+    // Sign-ins are short-lived; against a distant database the run can outlast one, so sign in again once.
+    if (r.status === 401 && this.email) {
+      await this.signIn(this.email);
+      r = await this.req(method, p, body);
+    }
     if (r.status >= 300) throw new Error(`${method} ${p} -> ${r.status} ${JSON.stringify(r.body)}`);
     return r.body;
+  }
+  async signIn(email) {
+    this.email = email;
+    this.cookies.clear();
+    await this.init();
+    const r = await this.req('POST', '/auth/login', { email, password: email === ADMIN_EMAIL ? ADMIN_PASSWORD : PASSWORD });
+    if (r.status >= 300) throw new Error(`sign in ${email} -> ${r.status} ${JSON.stringify(r.body)}`);
+    return this;
   }
   async upload(p, buffer, filename, type, fields = {}) {
     const form = new FormData();
@@ -184,13 +197,12 @@ async function register(kind, body) {
   if (r.status === 409) return null;
   if (r.status !== 201) throw new Error(`register ${kind} ${body.email} -> ${r.status} ${JSON.stringify(r.body)}`);
   await c.must('POST', '/auth/otp/verify', { email: body.email, purpose: 'VERIFY_EMAIL', code: await emailCode(body.email) });
+  c.email = body.email;
   return c;
 }
 
-async function signIn(email) {
-  const c = await new Client().init();
-  await c.must('POST', '/auth/login', { email, password: email === ADMIN_EMAIL ? ADMIN_PASSWORD : PASSWORD });
-  return c;
+function signIn(email) {
+  return new Client().signIn(email);
 }
 
 async function main() {
@@ -202,7 +214,14 @@ async function main() {
     const email = `${m.key}@${DOMAIN}`;
     const c = await register('customer', { fullName: m.name, email, mobile: phone(), password: PASSWORD, gender: m.gender, acceptTerms: true });
     if (!c) {
-      console.log(`skip  ${email} (exists)`);
+      // Created by an earlier, interrupted run: finish its review and keep it for the activity below.
+      const existing = await signIn(email);
+      const profile = await existing.must('GET', '/profiles/me');
+      if (profile.status === 'PENDING_REVIEW' && !m.pending) {
+        await admin.must('POST', `/admin/moderation/profiles/${profile.id}/decision`, { action: 'APPROVE' });
+      }
+      members[m.key] = { c: existing, profile, email };
+      console.log(`exists ${profile.profileCode} ${m.name}`);
       continue;
     }
     const sections = {
