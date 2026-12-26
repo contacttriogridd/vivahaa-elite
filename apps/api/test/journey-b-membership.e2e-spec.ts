@@ -110,6 +110,25 @@ describe('Journey B: paid membership', () => {
     expect(audit).toBeTruthy();
   });
 
+  it('never sends a refund for a demo sample payment, and shows the member it is a sample', async () => {
+    const m = await activeMember(t, moderator, 'FEMALE');
+    const user = await t.prisma.user.findUniqueOrThrow({ where: { email: m.email } });
+    const sample = await t.prisma.payment.create({
+      data: {
+        userId: user.id, purpose: 'SUBSCRIPTION', amount: 699, status: 'CAPTURED', provider: 'SAMPLE',
+        providerOrderId: `SAMPLE-ORDER-${user.id}`, providerPaymentId: `SAMPLE-PAY-${user.id}`, verifiedVia: 'SAMPLE_DATA', verifiedAt: new Date(),
+      },
+    });
+    const refundsBefore = t.rzp.refunds.length;
+    const refused = await finance.post(`/admin/payments/${sample.id}/refunds`, { amount: 699, reason: 'Member request' });
+    expect(refused.status).toBe(400);
+    expect(JSON.stringify(refused.body)).toContain('sample record');
+    expect(t.rzp.refunds.length).toBe(refundsBefore);
+    expect(await t.prisma.refund.count({ where: { paymentId: sample.id } })).toBe(0);
+    const mine = await m.api.get('/payments/me');
+    expect(mine.body.items.find((p: { id: string }) => p.id === sample.id)?.provider).toBe('SAMPLE');
+  });
+
   it('activates from a signed webhook when the browser never comes back, and rejects unsigned webhooks', async () => {
     const m = await activeMember(t, moderator, 'FEMALE');
     const co = await m.api.post('/memberships/checkout', { planCode: 'SILVER', acceptTerms: true });

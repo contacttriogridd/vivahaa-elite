@@ -3,7 +3,7 @@
 import { BOOKING_STATUSES } from '@vivahaa/shared';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Card, ConfirmAction, DataTable, ErrorNote, KeyValues, Loading, Notice, PageHeader, Pagination, StatusBadge } from '@/components/ui';
+import { Card, ConfirmAction, DataTable, ErrorNote, KeyValues, Loading, Notice, PageHeader, Pagination, PaymentAmount, StatusBadge } from '@/components/ui';
 import { useToast } from '@/components/toast';
 import { BookingProgress } from '@/components/market/workflow';
 import { api, type Page } from '@/lib/api';
@@ -57,7 +57,7 @@ export function BookingAdminDetail({ id }: { id: string }) {
   if (b.error) return <ErrorNote error={b.error} onRetry={b.reload} />;
   if (!b.data) return <Loading />;
   const d = b.data;
-  const refundable = d.payments.filter((p: any) => (p.status === 'CAPTURED' || p.status === 'PARTIALLY_REFUNDED') && p.amount - refundedSoFar(p) > 0);
+  const refundable = d.payments.filter((p: any) => p.provider === 'RAZORPAY' && (p.status === 'CAPTURED' || p.status === 'PARTIALLY_REFUNDED') && p.amount - refundedSoFar(p) > 0);
   return (
     <>
       <PageHeader eyebrow={d.bookingNumber} title={`${d.business.businessName} for ${d.customer.fullName}`} subtitle={`Event on ${fmtDay(d.eventDate)} · created ${fmtDateTime(d.createdAt)}`} actions={<StatusBadge status={d.status} />} />
@@ -109,7 +109,7 @@ export function BookingAdminDetail({ id }: { id: string }) {
                 columns={[
                   { header: 'Date', cell: (r: any) => fmtDateTime(r.createdAt) },
                   { header: 'For', cell: (r: any) => label(r.purpose) },
-                  { header: 'Amount', cell: (r: any) => rupees(r.amount) },
+                  { header: 'Amount', cell: (r: any) => <PaymentAmount amount={r.amount} provider={r.provider} /> },
                   { header: 'Refunded', cell: (r: any) => (refundedSoFar(r) ? rupees(refundedSoFar(r)) : '—') },
                   { header: 'Status', cell: (r: any) => <StatusBadge status={r.status} /> },
                   {

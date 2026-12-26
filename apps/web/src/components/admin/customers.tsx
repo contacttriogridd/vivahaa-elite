@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Badge, Card, ConfirmAction, DataTable, ErrorNote, Field, KeyValues, Loading, Modal, Notice, PageHeader, Pagination, Select, StatusBadge } from '@/components/ui';
+import { Badge, Card, ConfirmAction, DataTable, ErrorNote, Field, KeyValues, Loading, Modal, Notice, PageHeader, Pagination, PaymentAmount, Select, StatusBadge } from '@/components/ui';
 import { useToast } from '@/components/toast';
 import { api, type Page } from '@/lib/api';
 import { fmtDate, fmtDateTime, label, rupees } from '@/lib/format';
@@ -183,7 +183,7 @@ export function CustomerDetail({ id }: { id: string }) {
             columns={[
               { header: 'Date', cell: (p: any) => fmtDate(p.createdAt) },
               { header: 'For', cell: (p: any) => label(p.purpose) },
-              { header: 'Amount', cell: (p: any) => rupees(p.amount) },
+              { header: 'Amount', cell: (p: any) => <PaymentAmount amount={p.amount} provider={p.provider} /> },
               { header: 'Status', cell: (p: any) => <StatusBadge status={p.status} /> },
             ]}
           />

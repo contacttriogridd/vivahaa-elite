@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Badge, ConfirmAction, DataTable, ErrorNote, Field, Loading, Modal, Notice, PageHeader, Pagination, Select, StatusBadge, Tabs } from '@/components/ui';
+import { Badge, ConfirmAction, DataTable, ErrorNote, Field, Loading, Modal, Notice, PageHeader, Pagination, SampleTag, Select, StatusBadge, Tabs } from '@/components/ui';
 import { useToast } from '@/components/toast';
 import { api, download, type Page } from '@/lib/api';
 import { fmtDateTime, label, rupees } from '@/lib/format';
@@ -87,7 +87,7 @@ function PaymentsTab() {
             { header: 'When', cell: (r) => <span className="text-xs">{fmtDateTime(r.createdAt)}</span> },
             { header: 'Member', cell: (r) => <span className="flex flex-col"><span>{r.user.fullName}</span><span className="text-xs text-ink-soft">{r.user.email}</span></span> },
             { header: 'For', cell: (r) => PURPOSES[r.purpose] ?? r.purpose },
-            { header: 'Amount', cell: (r) => <span className="flex flex-col"><strong>{rupees(r.amount)}</strong>{refundedSoFar(r) > 0 && <span className="text-xs text-danger">−{rupees(refundedSoFar(r))} refunded</span>}</span> },
+            { header: 'Amount', cell: (r) => <span className="flex flex-col items-start gap-1"><strong>{rupees(r.amount)}</strong><SampleTag provider={r.provider} />{refundedSoFar(r) > 0 && <span className="text-xs text-danger">−{rupees(refundedSoFar(r))} refunded</span>}</span> },
             { header: 'Razorpay', cell: (r) => <span className="flex flex-col font-mono text-[11px]"><span>{r.providerOrderId}</span>{r.providerPaymentId && <span>{r.providerPaymentId}</span>}</span> },
             { header: 'Verified', cell: (r) => (r.verifiedAt ? <span className="text-xs">{label(r.verifiedVia)} · {fmtDateTime(r.verifiedAt)}</span> : <span className="text-xs text-ink-soft">—</span>) },
             { header: 'Status', cell: (r) => <span className="flex flex-col gap-1"><StatusBadge status={r.status} />{r.failureReason && <span className="text-xs text-danger">{r.failureReason}</span>}{r.refunds.some((x: any) => x.status === 'PROCESSING') && <Badge tone="warn">Refund processing</Badge>}</span> },
@@ -99,7 +99,7 @@ function PaymentsTab() {
                   {r.invoice && (
                     <button type="button" className="btn-ghost btn-sm" onClick={() => download(`/payments/${r.id}/invoice.pdf`, `${r.invoice.invoiceNumber}.pdf`)}>Invoice</button>
                   )}
-                  {(r.status === 'CAPTURED' || r.status === 'PARTIALLY_REFUNDED') && r.amount - refundedSoFar(r) > 0 && (
+                  {r.provider === 'RAZORPAY' && (r.status === 'CAPTURED' || r.status === 'PARTIALLY_REFUNDED') && r.amount - refundedSoFar(r) > 0 && (
                     <button type="button" className="btn-outline btn-sm" onClick={() => setRefunding(r)}>Refund</button>
                   )}
                 </div>

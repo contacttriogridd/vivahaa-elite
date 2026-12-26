@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { ZodTypeAny } from 'zod';
 import { ApiError } from '@/lib/api';
-import { label as statusText } from '@/lib/format';
+import { rupees as rupeesText, label as statusText } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 
 export { clsx };
@@ -81,6 +81,19 @@ export function Badge({ children, tone = 'muted' }: { children: ReactNode; tone?
 export function StatusBadge({ status }: { status?: string | null }) {
   if (!status) return null;
   return <Badge tone={STATUS_TONE[status] ?? 'muted'}>{statusText(status)}</Badge>;
+}
+/** Marks payment rows written by the demo seed: no money moved for them. */
+export function SampleTag({ provider }: { provider?: string | null }) {
+  return provider === 'SAMPLE' ? <Badge tone="warn">Sample</Badge> : null;
+}
+/** A payment amount, tagged when the row is a demo sample. */
+export function PaymentAmount({ amount, provider }: { amount: number; provider?: string | null }) {
+  return (
+    <span className="inline-flex items-center gap-2">
+      {rupeesText(amount)}
+      <SampleTag provider={provider} />
+    </span>
+  );
 }
 
 export function Spinner({ className }: { className?: string }) {

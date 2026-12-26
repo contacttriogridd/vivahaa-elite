@@ -10,7 +10,7 @@ import { footnote, header, keyValues, renderPdf, rs, table, totals } from '../..
 import { PrismaService } from '../../common/prisma.service';
 import { ApiZodBody, ApiZodQuery, ZBody, ZQuery } from '../../common/zod';
 import { AuditService } from '../audit/audit.service';
-import { PaymentsService } from './payments.service';
+import { PaymentsService, SAMPLE_PROVIDER } from './payments.service';
 import { RazorpayClient } from './razorpay.client';
 
 const verifySchema = z.object({
@@ -57,7 +57,7 @@ export class PaymentsController {
         orderBy: { createdAt: 'desc' },
         ...skipTake(q.page, q.pageSize),
         select: {
-          id: true, purpose: true, amount: true, currency: true, status: true, method: true, createdAt: true, verifiedAt: true,
+          id: true, purpose: true, amount: true, currency: true, status: true, method: true, provider: true, createdAt: true, verifiedAt: true,
           invoice: { select: { invoiceNumber: true } },
           subscription: { select: { plan: { select: { name: true } } } },
           booking: { select: { bookingNumber: true } },
@@ -78,11 +78,12 @@ export class PaymentsController {
       (user.role === 'STAFF' && (await this.prisma.staffPermission.count({ where: { userId: user.id, permission: 'PAYMENTS' } })) > 0);
     const { invoice, seller } = await this.payments.invoiceFor(id, { id: user.id, isStaff: canSeeAll });
     const taxed = invoice.taxAmount > 0;
+    const sample = invoice.payment.provider === SAMPLE_PROVIDER;
     const pdf = await renderPdf(
       (doc) => {
         header(
           doc,
-          taxed ? 'TAX INVOICE' : 'PAYMENT RECEIPT',
+          sample ? 'SAMPLE RECEIPT' : taxed ? 'TAX INVOICE' : 'PAYMENT RECEIPT',
           [
             [taxed ? 'Invoice no.' : 'Receipt no.', invoice.invoiceNumber],
             ['Date', invoice.issuedAt.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })],
@@ -101,13 +102,15 @@ export class PaymentsController {
         totals(doc, [
           ['Subtotal', rs(invoice.subtotal)],
           ...(taxed ? ([[`GST @ ${invoice.taxRatePct.toString()}%`, rs(invoice.taxAmount)]] as [string, string][]) : []),
-          ['Total paid', rs(invoice.total), true],
+          [sample ? 'Total (sample, nothing paid)' : 'Total paid', rs(invoice.total), true],
         ]);
         footnote(
           doc,
-          taxed
-            ? 'This is a computer-generated tax invoice.'
-            : 'This is a computer-generated payment receipt. No GST was charged because no GSTIN is configured for the seller.',
+          sample
+            ? 'Sample record created for a demonstration of Vivahaa Elite. No money was taken, and this is not a receipt or invoice.'
+            : taxed
+              ? 'This is a computer-generated tax invoice.'
+              : 'This is a computer-generated payment receipt. No GST was charged because no GSTIN is configured for the seller.',
         );
       },
       { title: invoice.invoiceNumber },

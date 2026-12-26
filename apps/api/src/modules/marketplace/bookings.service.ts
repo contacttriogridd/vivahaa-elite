@@ -89,7 +89,7 @@ export class BookingsService implements OnModuleInit {
         history: { orderBy: { createdAt: 'asc' } },
         quotation: { select: { id: true, quotationNumber: true, revision: true, terms: true } },
         enquiry: { select: { id: true, enquiryNumber: true, eventCity: true, guestCount: true } },
-        payments: { select: { id: true, purpose: true, amount: true, status: true, createdAt: true, verifiedAt: true }, orderBy: { createdAt: 'desc' } },
+        payments: { select: { id: true, purpose: true, amount: true, status: true, provider: true, createdAt: true, verifiedAt: true }, orderBy: { createdAt: 'desc' } },
         review: true,
       },
     });
@@ -259,7 +259,7 @@ export class BookingsService implements OnModuleInit {
         items: true,
         business: { select: { id: true, businessName: true, slug: true, phone: true, publicEmail: true } },
         customer: { select: { fullName: true, email: true, mobile: true } },
-        payments: { select: { id: true, amount: true, status: true, createdAt: true } },
+        payments: { select: { id: true, amount: true, status: true, provider: true, createdAt: true } },
         review: true,
       },
     });

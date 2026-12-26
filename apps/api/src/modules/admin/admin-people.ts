@@ -161,7 +161,7 @@ export class AdminPeopleService {
         referredByDealer: { select: { id: true, businessName: true, code: true } },
         profile: { select: { id: true, profileCode: true, status: true, reviewNote: true, gender: true, city: true, isVerified: true, completionPct: true, submittedAt: true, approvedAt: true } },
         subscriptions: { orderBy: { createdAt: 'desc' }, take: 20, select: { id: true, status: true, amount: true, startsAt: true, endsAt: true, createdAt: true, plan: { select: { code: true, name: true } } } },
-        payments: { orderBy: { createdAt: 'desc' }, take: 20, select: { id: true, purpose: true, amount: true, status: true, method: true, createdAt: true, verifiedAt: true } },
+        payments: { orderBy: { createdAt: 'desc' }, take: 20, select: { id: true, purpose: true, amount: true, status: true, method: true, provider: true, createdAt: true, verifiedAt: true } },
         consents: { orderBy: { createdAt: 'desc' }, take: 20, select: { type: true, version: true, granted: true, createdAt: true } },
         oauthAccounts: { select: { provider: true, createdAt: true } },
       },

@@ -5,7 +5,7 @@ import { Download, Star } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
-import { Card, ConfirmAction, DataTable, ErrorNote, Field, KeyValues, Loading, Notice, PageHeader, Pagination, Spinner, StatusBadge, Tabs } from '@/components/ui';
+import { Card, ConfirmAction, DataTable, ErrorNote, Field, KeyValues, Loading, Notice, PageHeader, Pagination, PaymentAmount, Spinner, StatusBadge, Tabs } from '@/components/ui';
 import { useToast } from '@/components/toast';
 import { api, download, errorMessage, type Page } from '@/lib/api';
 import { fmtDateTime, fmtDay, label, rupees, timeAgo } from '@/lib/format';
@@ -564,7 +564,7 @@ export function BookingDetail({ id, area }: { id: string; area: Area }) {
                 columns={[
                   { header: 'Date', cell: (r: any) => fmtDateTime(r.createdAt) },
                   { header: 'For', cell: (r: any) => label(r.purpose) },
-                  { header: 'Amount', cell: (r: any) => rupees(r.amount) },
+                  { header: 'Amount', cell: (r: any) => <PaymentAmount amount={r.amount} provider={r.provider} /> },
                   { header: 'Status', cell: (r: any) => <StatusBadge status={r.status} /> },
                 ]}
               />

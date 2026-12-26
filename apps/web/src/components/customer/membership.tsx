@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { PlanCard } from '@/components/plan-card';
-import { Card, Check, DataTable, ErrorNote, KeyValues, Loading, Modal, Notice, PageHeader, Pagination, Spinner, StatusBadge } from '@/components/ui';
+import { Card, Check, DataTable, ErrorNote, KeyValues, Loading, Modal, Notice, PageHeader, Pagination, PaymentAmount, Spinner, StatusBadge } from '@/components/ui';
 import { useToast } from '@/components/toast';
 import { api, download, errorMessage, type Page } from '@/lib/api';
 import { fmtDate, fmtDateTime, label, rupees } from '@/lib/format';
@@ -208,6 +208,7 @@ interface PaymentRow {
   currency: string;
   status: string;
   method: string | null;
+  provider: string;
   createdAt: string;
   verifiedAt: string | null;
   invoice: { invoiceNumber: string } | null;
@@ -235,7 +236,7 @@ export function PaymentsPage() {
           columns={[
             { header: 'Date', cell: (r) => fmtDateTime(r.createdAt) },
             { header: 'For', cell: (r) => r.subscription ? `${r.subscription.plan.name} membership` : r.booking ? `Booking ${r.booking.bookingNumber}` : r.order ? `Order ${r.order.orderNumber}` : label(r.purpose) },
-            { header: 'Amount', cell: (r) => rupees(r.amount) },
+            { header: 'Amount', cell: (r) => <PaymentAmount amount={r.amount} provider={r.provider} /> },
             { header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
             { header: 'Refunds', cell: (r) => (r.refunds.length ? r.refunds.map((x) => `${rupees(x.amount)} ${label(x.status)}`).join(', ') : '—') },
             {

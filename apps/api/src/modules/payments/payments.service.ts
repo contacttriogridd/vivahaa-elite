@@ -7,6 +7,12 @@ import { AuditService } from '../audit/audit.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { RazorpayClient, type RazorpayPayment } from './razorpay.client';
 
+/**
+ * Provider name on payment rows written by the demo seed (apps/api/scripts/seed-demo-payments.mjs). No money
+ * moves for them: screens and receipts label them as samples, and they can never be refunded.
+ */
+export const SAMPLE_PROVIDER = 'SAMPLE';
+
 export type FulfilHandler = (tx: Tx, payment: Payment) => Promise<void>;
 export type RefundHandler = (tx: Tx, payment: Payment, fullyRefunded: boolean) => Promise<void>;
 
@@ -291,6 +297,9 @@ export class PaymentsService {
     const payment = await this.prisma.payment.findUnique({ where: { id: paymentId }, include: { refunds: true } });
     if (!payment) throw new NotFoundException('Payment not found');
     if (payment.status !== 'CAPTURED' && payment.status !== 'PARTIALLY_REFUNDED') throw new BadRequestException('Only captured payments can be refunded.');
+    if (payment.provider !== 'RAZORPAY') {
+      throw new BadRequestException(payment.provider === SAMPLE_PROVIDER ? 'This is a sample record for the demo. No money was taken, so there is nothing to refund.' : 'Only payments taken through Razorpay can be refunded here.');
+    }
     if (!payment.providerPaymentId) throw new BadRequestException('Payment has no provider reference.');
     const committed = payment.refunds.filter((r) => !['REJECTED', 'FAILED'].includes(r.status)).reduce((s, r) => s + r.amount, 0);
     if (!Number.isInteger(amount) || amount < 1 || committed + amount > payment.amount) {
