@@ -13,12 +13,9 @@
  * DEMO_PASSWORD becomes the password of every sample account. Run it once, on an empty database (after
  * migrations, prisma/seed.ts and the super admin); accounts that already exist are skipped.
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import * as path from 'node:path';
-import PDFDocument from 'pdfkit';
-import sharp from 'sharp';
+import { Client, DOMAIN, emailCode, istDate, monogram, placeholderPdf } from './demo-lib.mjs';
 
-const API = (process.env.DEMO_API ?? 'http://localhost:4000').replace(/\/$/, '');
+const API = process.env.DEMO_API ?? 'http://localhost:4000';
 const MAIL_DIR = process.env.DEMO_MAIL_DIR;
 const ADMIN_EMAIL = process.env.DEMO_ADMIN_EMAIL;
 const ADMIN_PASSWORD = process.env.DEMO_ADMIN_PASSWORD;
@@ -27,125 +24,10 @@ if (!MAIL_DIR || !ADMIN_EMAIL || !ADMIN_PASSWORD || !PASSWORD) {
   console.error('Set DEMO_MAIL_DIR, DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD and DEMO_PASSWORD.');
   process.exit(2);
 }
-const DOMAIN = 'sample.vivahaa.test';
 const NOTE = 'Sample profile created for the Vivahaa Elite demo.';
 const BIZ_NOTE = 'Sample listing created for the Vivahaa Elite demo; not a real business.';
 
-// ── A small browser-like client: keeps cookies and sends the CSRF header ──────────────────────
-class Client {
-  cookies = new Map();
-  csrf = '';
-  async init() {
-    const r = await this.req('GET', '/auth/csrf');
-    this.csrf = r.body.csrfToken;
-    return this;
-  }
-  async req(method, p, body, form) {
-    const headers = { cookie: [...this.cookies].map(([k, v]) => `${k}=${v}`).join('; ') };
-    if (method !== 'GET') headers['x-csrf-token'] = this.csrf;
-    let payload;
-    if (form) payload = form;
-    else if (body !== undefined) {
-      headers['content-type'] = 'application/json';
-      payload = JSON.stringify(body);
-    }
-    const res = await fetch(`${API}/api/v1${p}`, { method, headers, body: payload });
-    for (const c of res.headers.getSetCookie()) {
-      const [pair] = c.split(';');
-      const i = pair.indexOf('=');
-      this.cookies.set(pair.slice(0, i), pair.slice(i + 1));
-    }
-    const text = await res.text();
-    let json = text;
-    try {
-      json = JSON.parse(text);
-    } catch {
-      /* not JSON */
-    }
-    if (json && json.csrfToken) this.csrf = json.csrfToken;
-    if (this.cookies.get('ve_csrf')) this.csrf = decodeURIComponent(this.cookies.get('ve_csrf'));
-    return { status: res.status, body: json };
-  }
-  async must(method, p, body) {
-    let r = await this.req(method, p, body);
-    // Sign-ins are short-lived; against a distant database the run can outlast one, so sign in again once.
-    if (r.status === 401 && this.email) {
-      await this.signIn(this.email);
-      r = await this.req(method, p, body);
-    }
-    if (r.status >= 300) throw new Error(`${method} ${p} -> ${r.status} ${JSON.stringify(r.body)}`);
-    return r.body;
-  }
-  async signIn(email) {
-    this.email = email;
-    this.cookies.clear();
-    await this.init();
-    const r = await this.req('POST', '/auth/login', { email, password: email === ADMIN_EMAIL ? ADMIN_PASSWORD : PASSWORD });
-    if (r.status >= 300) throw new Error(`sign in ${email} -> ${r.status} ${JSON.stringify(r.body)}`);
-    return this;
-  }
-  async upload(p, buffer, filename, type, fields = {}) {
-    const form = new FormData();
-    for (const [k, v] of Object.entries(fields)) form.append(k, v);
-    form.append('file', new Blob([buffer], { type }), filename);
-    const r = await this.req('POST', p, undefined, form);
-    if (r.status >= 300) throw new Error(`upload ${p} -> ${r.status} ${JSON.stringify(r.body)}`);
-    return r.body;
-  }
-}
-
-/** The newest code emailed to `to`, read from the API's development mail folder. */
-async function emailCode(to) {
-  const deadline = Date.now() + 20_000;
-  while (Date.now() < deadline) {
-    let files = [];
-    try {
-      files = readdirSync(MAIL_DIR)
-        .filter((f) => f.endsWith('.eml'))
-        .map((f) => ({ f, t: statSync(path.join(MAIL_DIR, f)).mtimeMs }))
-        .sort((a, b) => b.t - a.t);
-    } catch {
-      /* folder not created yet */
-    }
-    for (const { f } of files) {
-      const raw = readFileSync(path.join(MAIL_DIR, f), 'utf8');
-      if (!raw.includes(`To: ${to}`)) continue;
-      const code = /\b(\d{6})\b/.exec(raw.split('Content-Type: text/plain')[1] ?? raw)?.[1];
-      if (code) return code;
-    }
-    await new Promise((r) => setTimeout(r, 300));
-  }
-  throw new Error(`No code emailed to ${to}`);
-}
-
-const futureDate = (days) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
-
-/** A plain monogram logo, so sample businesses do not borrow anyone's real artwork. */
-function monogram(text) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320">
-    <rect width="320" height="320" fill="#641C32"/>
-    <circle cx="160" cy="160" r="120" fill="none" stroke="#C5A46D" stroke-width="6"/>
-    <text x="160" y="190" font-family="Georgia, serif" font-size="96" fill="#FAF7F1" text-anchor="middle">${text}</text>
-  </svg>`;
-  return sharp(Buffer.from(svg)).png().toBuffer();
-}
-
-/**
- * Submitting a business requires a verification document. Sample businesses get this placeholder, which
- * says plainly that it is not a real document; it is left unreviewed, so no business shows as verified.
- */
-function placeholderPdf(businessName) {
-  return new Promise((resolve, reject) => {
-    const doc = new PDFDocument({ size: 'A4', margin: 64 });
-    const chunks = [];
-    doc.on('data', (c) => chunks.push(c));
-    doc.on('end', () => resolve(Buffer.concat(chunks)));
-    doc.on('error', reject);
-    doc.fontSize(20).text('SAMPLE PLACEHOLDER - NOT A REAL DOCUMENT', { align: 'center' });
-    doc.moveDown().fontSize(12).text(`Uploaded by the demo data script for "${businessName}", a sample listing on a Vivahaa Elite demonstration site. It is not an identity, tax or business document and must never be accepted as verification.`);
-    doc.end();
-  });
-}
+const passwordFor = (email) => (email === ADMIN_EMAIL ? ADMIN_PASSWORD : PASSWORD);
 
 // ── Sample people (fictional; no photographs) ─────────────────────────────────────────────────
 const MEMBERS = [
@@ -192,17 +74,17 @@ let phoneSeq = 0;
 const phone = () => `90000${String(++phoneSeq).padStart(5, '0')}`;
 
 async function register(kind, body) {
-  const c = await new Client().init();
+  const c = await new Client(API, passwordFor).init();
   const r = await c.req('POST', `/auth/register/${kind}`, body);
   if (r.status === 409) return null;
   if (r.status !== 201) throw new Error(`register ${kind} ${body.email} -> ${r.status} ${JSON.stringify(r.body)}`);
-  await c.must('POST', '/auth/otp/verify', { email: body.email, purpose: 'VERIFY_EMAIL', code: await emailCode(body.email) });
+  await c.must('POST', '/auth/otp/verify', { email: body.email, purpose: 'VERIFY_EMAIL', code: await emailCode(MAIL_DIR, body.email) });
   c.email = body.email;
   return c;
 }
 
 function signIn(email) {
-  return new Client().signIn(email);
+  return new Client(API, passwordFor).signIn(email);
 }
 
 async function main() {
@@ -301,10 +183,10 @@ async function main() {
     console.log('activity: Kavya sent Vignesh an interest (pending)');
   }
   if (bride && vendors.photo) {
-    const eventDate = futureDate(95);
+    const eventDate = istDate(95);
     const enq = await bride.c.must('POST', '/enquiries', { businessId: vendors.photo.businessId, serviceId: vendors.photo.serviceId, eventDate, eventCity: 'Coimbatore', guestCount: 400, message: 'We need candid and traditional photography for our wedding day.' });
     const q = await vendors.photo.c.must('POST', '/quotations', {
-      enquiryId: enq.id, eventDate, validUntil: futureDate(14), advancePct: 25,
+      enquiryId: enq.id, eventDate, validUntil: istDate(14), advancePct: 25,
       items: [
         { description: 'Full-day candid and traditional photography', quantity: 1, unitPrice: 65000 },
         { description: 'Premium printed album (40 pages)', quantity: 1, unitPrice: 15000 },
@@ -314,7 +196,7 @@ async function main() {
     console.log('activity: Kavya enquired with Ragam Photography and received a quotation');
   }
   if (groom && vendors.catering) {
-    await groom.c.must('POST', '/enquiries', { businessId: vendors.catering.businessId, serviceId: vendors.catering.serviceId, eventDate: futureDate(120), eventCity: 'Erode', guestCount: 600, message: 'Please share your vegetarian wedding lunch menu and price.' });
+    await groom.c.must('POST', '/enquiries', { businessId: vendors.catering.businessId, serviceId: vendors.catering.serviceId, eventDate: istDate(120), eventCity: 'Erode', guestCount: 600, message: 'Please share your vegetarian wedding lunch menu and price.' });
     console.log('activity: Arjun enquired with Annapoorna Caterers (awaiting quotation)');
   }
   console.log('Done.');

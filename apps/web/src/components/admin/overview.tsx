@@ -56,7 +56,7 @@ export function AdminDashboard() {
       <PageHeader eyebrow={me?.role === 'SUPER_ADMIN' ? 'Super admin' : 'Staff'} title="Overview" subtitle="Live counts from the platform. Work queues show only the areas you can act on." />
       <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Customers" value={d.customers.total.toLocaleString('en-IN')} hint={`${d.customers.newThisMonth} joined this month`} href={can('CUSTOMERS') ? '/admin/customers' : undefined} />
-        <Stat label="Active paid memberships" value={d.customers.activeSubscriptions.toLocaleString('en-IN')} href={can('MEMBERSHIPS') ? '/admin/memberships?tab=subscriptions' : undefined} />
+        <Stat label="Active premium memberships" value={d.customers.activeSubscriptions.toLocaleString('en-IN')} hint="Paid plans, including staff grants" href={can('MEMBERSHIPS') ? '/admin/memberships?tab=subscriptions' : undefined} />
         <Stat label="Live profiles" value={(d.profiles.ACTIVE ?? 0).toLocaleString('en-IN')} hint={`${d.profiles.PENDING_REVIEW ?? 0} pending review`} />
         {d.revenueThisMonth ? (
           <Stat label="Collected this month" value={rupees(d.revenueThisMonth.total)} hint="Verified payments only" href={can('PAYMENTS') ? '/admin/payments' : undefined} />
